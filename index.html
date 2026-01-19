@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aula 21: Presente Perfeito Contínuo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 15px; /* Margens seguras para mobile */
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            line-height: 1.3;
+        }
+        
+        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
+        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
+        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
+        
+        p, li { font-size: 1rem; margin-bottom: 10px; }
+        
+        .emoji-large { font-size: 1.5rem; }
+        .emoji-small { font-size: 1.2rem; }
+
+        /* --- DESTAQUES E CAIXAS --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid transparent;
+        }
+
+        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
+        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
+        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
+        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+
+        .example-word { color: #2980b9; font-weight: 700; }
+        
+        /* --- ESTILOS DE IPA E PRONÚNCIA --- */
+        code, .ipa-symbol {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 4px;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+        
+        .character-portuguese-phonetics {
+            display: block;
+            color: #27ae60;
+            font-style: italic;
+            font-size: 0.85em;
+            margin-top: 2px;
+        }
+
+        /* --- BOTÃO DE NAVEGAÇÃO --- */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        .nav-btn:hover { background-color: #2c3e50; }
+
+        /* --- TABELAS OTIMIZADAS PARA MOBILE --- */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%; /* Garante que a tabela ocupe o espaço */
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilo especial para empilhar conteúdo na tabela (Tradução/IPA na mesma célula) */
+        .details-cell {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .details-translation {
+            display: block;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed #ddd;
+            color: #444;
+            font-weight: 500;
+        }
+
+        /* --- BOTÃO DE ÁUDIO GERAL --- */
+        .audio-btn-inline {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            vertical-align: middle;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+        
+        /* --- VOCABULÁRIO: GRID DE CARDS (Mobile First) --- */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (min-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr 1fr; /* 2 colunas em telas maiores */
+            }
+        }
+
+        .vocab-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        
+        .vocab-item:active { transform: scale(0.98); background-color: #fdfdfd; }
+
+        .vocab-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .vocab-en {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .vocab-ipa {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            color: #e67e22; /* Laranja para destaque */
+        }
+
+        .vocab-pt {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .audio-btn-round {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-left: 10px;
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        .audio-btn-round:active { background-color: #2980b9; }
+
+        /* --- GABARITO E EXERCÍCIOS --- */
+        .fill-in-blank {
+            display: inline-block;
+            min-width: 60px;
+            border-bottom: 2px solid #3498db;
+            text-align: center;
+            color: #3498db;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        details.gabarito {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        details.gabarito summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            list-style: none; /* Remove seta padrão em alguns browsers */
+        }
+        
+        details.gabarito summary::after {
+            content: " 👇";
+        }
+        
+        details.gabarito[open] summary::after {
+            content: " 👆";
+        }
+
+        .gabarito-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão Navegação Topo -->
+        <button class="nav-btn" onclick="alert('Voltar ao Menu Principal')">⬅ Voltar ao Menu</button>
+
+        <h1>Aula 21: Duração de Ações Até o Presente – Presente Perfeito Contínuo <span class="emoji-large">⏳🏃</span><br><span style="font-size: 0.8em; font-weight: normal;">(Duration of Actions Up to the Present – Present Perfect Continuous)</span></h1>
+
+        <div class="theme-intro">
+            <p>Bem-vindo(a) à Aula 21! <span class="emoji-small">🌟</span></p>
+            <p>Na aula anterior, exploramos o Presente Perfeito Simples. Hoje, vamos conhecer o <strong>Presente Perfeito Contínuo (Present Perfect Continuous)</strong>. Este tempo verbal é usado para enfatizar a <strong>duração</strong> de uma ação que começou no passado e continua até o presente, ou que acabou de terminar e tem um resultado visível. Nosso tema será: <strong>Há quanto tempo você faz algo (estuda inglês, mora na sua cidade, trabalha na mesma empresa)</strong>. Prepare-se para falar sobre suas atividades contínuas! <span class="emoji-small">📚🏙️💼</span></p>
+        </div>
+
+        <h2>21. Enfatizando a Duração: Presente Perfeito Contínuo</h2>
+
+        <section id="present-perfect-continuous-intro">
+            <h3>21.1 Ações que Começaram no Passado e Continuam <span class="emoji-small">🔁</span></h3>
+            <p>O <strong>Presente Perfeito Contínuo (Present Perfect Continuous)</strong> é usado para:</p>
+            <ul>
+                <li><strong>Enfatizar a duração de uma ação que começou no passado e ainda está acontecendo no presente.</strong><br>
+                    Ex: I <span class="example-word">have been studying</span> English for three years. <button class="audio-btn-inline" onclick="playAudio('I have been studying English for three years.')">🔊</button>
+                    <div style="margin-top:5px; padding-left:10px; border-left: 2px solid #ddd;">
+                        <span class="ipa-symbol">/aɪ həv bɪn ˈstʌdiɪŋ ˈɪŋɡlɪʃ fər θriː jɪrz/</span><br>
+                        <span class="character-portuguese-phonetics">(ÁI rãv bên STÂ-di-in ÊN-glêsh fór THRÍI IÍRZ)</span><br>
+                        <small>Eu tenho estudado inglês por três anos. (E ainda estudo.)</small>
+                    </div>
+                </li>
+                <li><strong>Falar sobre uma ação que acabou de terminar, mas cujo resultado ou efeito ainda é visível ou relevante.</strong><br>
+                    Ex: Why are you wet? "I <span class="example-word">have been running</span> in the rain." <button class="audio-btn-inline" onclick="playAudio('I have been running in the rain.')">🔊</button>
+                    <div style="margin-top:5px; padding-left:10px; border-left: 2px solid #ddd;">
+                        <span class="ipa-symbol">/aɪ həv bɪn ˈrʌnɪŋ ɪn ðə reɪn/</span><br>
+                        <span class="character-portuguese-phonetics">(ÁI rãv bên RÂ-nin în dhã RÊIN)</span><br>
+                        <small>Por que você está molhado? "Eu estive correndo na chuva."</small>
+                    </div>
+                </li>
+                <li><strong>Expressar irritação ou impaciência sobre uma ação repetida.</strong><br>
+                    Ex: He <span class="example-word">has been calling</span> me all day! <button class="audio-btn-inline" onclick="playAudio('He has been calling me all day!')">🔊</button><br>
+                    <small>(Ele tem me ligado o dia todo!)</small>
+                </li>
+            </ul>
+            <p>Frequentemente usamos expressões de tempo como <strong>"for"</strong> (por, durante) e <strong>"since"</strong> (desde) com este tempo verbal para indicar a duração.</p>
+        </section>
+
+        <section id="present-perfect-continuous-structure">
+            <h3>21.2 Estrutura: "Have/Has" + "been" + Verbo principal com "-ing" <span class="emoji-small">🏗️</span></h3>
+            <p>O Presente Perfeito Contínuo é formado com o verbo auxiliar <strong>HAVE</strong> (conjugado como "have" ou "has") + <strong>BEEN</strong> (particípio passado do verbo "to be") + o <strong>verbo principal com a terminação -ING</strong>.</p>
+            <p><strong>Estrutura Afirmativa:</strong> Sujeito + have/has + been + Verbo Principal-ING + Complemento.</p>
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sujeito</th>
+                            <th>Auxiliar</th>
+                            <th>Been</th>
+                            <th>Verbo + ING</th>
+                            <th>Exemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>I</td><td>have ('ve)</td><td>been</td><td>working</td><td>I have been working.</td></tr>
+                        <tr><td>You</td><td>have ('ve)</td><td>been</td><td>studying</td><td>You have been studying.</td></tr>
+                        <tr><td>He/She/It</td><td>has ('s)</td><td>been</td><td>living</td><td>She has been living here.</td></tr>
+                        <tr><td>We</td><td>have ('ve)</td><td>been</td><td>waiting</td><td>We have been waiting.</td></tr>
+                        <tr><td>They</td><td>have ('ve)</td><td>been</td><td>talking</td><td>They have been talking.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><em>Lembre-se das regras de ortografia para adicionar "-ing" que vimos na Aula 8.</em></p>
+        </section>
+
+        <section id="present-perfect-continuous-affirmative">
+            <h3>21.3 Afirmando Ações Contínuas <span class="emoji-small">👍</span></h3>
+            <p>Vamos praticar frases afirmativas sobre há quanto tempo você faz algo.</p>
+            
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Frase em Inglês</th>
+                            <th>Detalhes (IPA / Tradução)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>I<span class="example-word">'ve been studying</span> English for two years. <button class="audio-btn-inline" onclick="playAudio('I\'ve been studying English for two years.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪv bɪn ˈstʌdiɪŋ ˈɪŋɡlɪʃ fər tuː jɪrz/</span><br><span class="character-portuguese-phonetics">(ÁIV bên STÂ-di-in ÊN-glêsh fór TÚU IÍRZ)</span><span class="details-translation">Eu tenho estudado inglês por dois anos.</span></td>
+                        </tr>
+                        <tr>
+                            <td>You<span class="example-word">'ve been working</span> at this company since 2018. <button class="audio-btn-inline" onclick="playAudio('You\'ve been working at this company since 2018.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/juːv bɪn ˈwɜːrkɪŋ æt ðɪs ˈkʌmpəni sɪns ˌtwenti eɪˈtiːn/</span><br><span class="character-portuguese-phonetics">(IÚUV bên UÃR-kin ét DHÊS CÂM-pã-ni SÊNS TUÉN-ti ei-TÍIN)</span><span class="details-translation">Você tem trabalhado nesta empresa desde 2018.</span></td>
+                        </tr>
+                        <tr>
+                            <td>He<span class="example-word">'s been living</span> in this city for a long time. <button class="audio-btn-inline" onclick="playAudio('He\'s been living in this city for a long time.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hiːz bɪn ˈlɪvɪŋ ɪn ðɪs ˈsɪti fər ə lɔːŋ taɪm/</span><br><span class="character-portuguese-phonetics">(RÍIZ bên LÊ-vin în DHÊS SÊ-ti fór ã LÓN TÁIM)</span><span class="details-translation">Ele tem morado nesta cidade por muito tempo.</span></td>
+                        </tr>
+                        <tr>
+                            <td>She<span class="example-word">'s been learning</span> to play the guitar for six months. <button class="audio-btn-inline" onclick="playAudio('She\'s been learning to play the guitar for six months.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiːz bɪn ˈlɜːrnɪŋ tə pleɪ ðə ɡɪˈtɑːr fər sɪks mʌnθs/</span><br><span class="character-portuguese-phonetics">(XÍIZ bên LÃR-nin tã PLÊI dhã gui-TÁR fór SÊKS MÂNTHS)</span><span class="details-translation">Ela tem aprendido a tocar violão por seis meses.</span></td>
+                        </tr>
+                        <tr>
+                            <td>It<span class="example-word">'s been raining</span> all day. <button class="audio-btn-inline" onclick="playAudio('It\'s been raining all day.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ɪts bɪn ˈreɪnɪŋ ɔːl deɪ/</span><br><span class="character-portuguese-phonetics">(ÊTS bên RÊI-nin ÓL DÊI)</span><span class="details-translation">Tem chovido o dia todo.</span></td>
+                        </tr>
+                        <tr>
+                            <td>We<span class="example-word">'ve been waiting</span> for you for an hour! <button class="audio-btn-inline" onclick="playAudio('We\'ve been waiting for you for an hour!')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/wiːv bɪn ˈweɪtɪŋ fər juː fər ən ˈaʊər/</span><br><span class="character-portuguese-phonetics">(UÍIV bên UÊI-tin fór iúu fór ãn ÁU-ãr!)</span><span class="details-translation">Nós estamos esperando por você há uma hora!</span></td>
+                        </tr>
+                        <tr>
+                            <td>They<span class="example-word">'ve been traveling</span> around South America since last month. <button class="audio-btn-inline" onclick="playAudio('They\'ve been traveling around South America since last month.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðeɪv bɪn ˈtrævlɪŋ əˈraʊnd saʊθ əˈmerɪkə sɪns læst mʌnθ/</span><br><span class="character-portuguese-phonetics">(DHÊIV bên TRÉ-võ-lin ã-RÁUND SÁUTH ã-MÉ-rĩ-cã SÊNS LÉST MÂNTH)</span><span class="details-translation">Eles têm viajado pela América do Sul desde o mês passado.</span></td>
+                        </tr>
+                        <tr>
+                            <td>I<span class="example-word">'ve been feeling</span> tired lately. <button class="audio-btn-inline" onclick="playAudio('I\'ve been feeling tired lately.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪv bɪn ˈfiːlɪŋ ˈtaɪərd ˈleɪtli/</span><br><span class="character-portuguese-phonetics">(ÁIV bên FÍI-lin TÁI-ãrd LÊIT-li)</span><span class="details-translation">Eu tenho me sentido cansado(a) ultimamente.</span></td>
+                        </tr>
+                        <tr>
+                            <td>You<span class="example-word">'ve been working</span> very hard on this project. <button class="audio-btn-inline" onclick="playAudio('You\'ve been working very hard on this project.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/juːv bɪn ˈwɜːrkɪŋ ˈveri hɑːrd ɑːn ðɪs ˈprɑːdʒekt/</span><br><span class="character-portuguese-phonetics">(IÚUV bên UÃR-kin VÉ-ri RÁRD ón DHÊS PRÓ-djekt)</span><span class="details-translation">Você tem trabalhado muito duro neste projeto.</span></td>
+                        </tr>
+                        <tr>
+                            <td>He<span class="example-word">'s been saving</span> money to buy a new laptop. <button class="audio-btn-inline" onclick="playAudio('He\'s been saving money to buy a new laptop.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hiːz bɪn ˈseɪvɪŋ ˈmʌni tə baɪ ə nuː ˈlæptɑːp/</span><br><span class="character-portuguese-phonetics">(RÍIZ bên SÊI-vin MÂ-ni tã BÁI ã NÚU LÉP-tóp)</span><span class="details-translation">Ele tem economizado dinheiro para comprar um novo laptop.</span></td>
+                        </tr>
+                        <tr>
+                            <td>She<span class="example-word">'s been attending</span> online classes since March. <button class="audio-btn-inline" onclick="playAudio('She\'s been attending online classes since March.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiːz bɪn əˈtendɪŋ ˈɑːnlaɪn ˈklæsɪz sɪns mɑːrtʃ/</span><br><span class="character-portuguese-phonetics">(XÍIZ bên ã-TÉN-din ÓN-láin KLÉ-sêz SÊNS MÁRTCH)</span><span class="details-translation">Ela tem frequentado aulas online desde março.</span></td>
+                        </tr>
+                        <tr>
+                            <td>We<span class="example-word">'ve been planning</span> this event for months. <button class="audio-btn-inline" onclick="playAudio('We\'ve been planning this event for months.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/wiːv bɪn ˈplænɪŋ ðɪs ɪˈvent fər mʌnθs/</span><br><span class="character-portuguese-phonetics">(UÍIV bên PLÉ-nin DHÊS i-VÉNT fór MÂNTHS)</span><span class="details-translation">Nós temos planejado este evento por meses.</span></td>
+                        </tr>
+                        <tr>
+                            <td>They<span class="example-word">'ve been trying</span> to contact you all morning. <button class="audio-btn-inline" onclick="playAudio('They\'ve been trying to contact you all morning.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðeɪv bɪn ˈtraɪɪŋ tə ˈkɑːntækt juː ɔːl ˈmɔːrnɪŋ/</span><br><span class="character-portuguese-phonetics">(DHÊIV bên TRÁI-in tã CÓN-tékt iúu ÓL MÓR-nin)</span><span class="details-translation">Eles têm tentado contatar você a manhã toda.</span></td>
+                        </tr>
+                        <tr>
+                            <td>My father <span class="example-word">has been working</span> for the same company for 20 years. <button class="audio-btn-inline" onclick="playAudio('My father has been working for the same company for 20 years.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/maɪ ˈfɑːðər həz bɪn ˈwɜːrkɪŋ fər ðə seɪm ˈkʌmpəni fər ˈtwenti jɪrz/</span><br><span class="character-portuguese-phonetics">(MÁI FÁ-dhãr réz bên UÃR-kin fór dhã SÊIM CÂM-pã-ni fór TUÉN-ti IÍRZ)</span><span class="details-translation">Meu pai tem trabalhado para a mesma empresa por 20 anos.</span></td>
+                        </tr>
+                        <tr>
+                            <td>This city <span class="example-word">has been growing</span> rapidly. <button class="audio-btn-inline" onclick="playAudio('This city has been growing rapidly.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðɪs ˈsɪti həz bɪn ˈɡroʊɪŋ ˈræpɪdli/</span><br><span class="character-portuguese-phonetics">(DHÊS SÊ-ti réz bên GRÔU-in RÉ-pêd-li)</span><span class="details-translation">Esta cidade tem crescido rapidamente.</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="present-perfect-continuous-negative-interrogative">
+            <h3>21.4 Negando e Perguntando (foco na duração) <span class="emoji-small">❓🚫</span></h3>
+            <p><strong>Estrutura Negativa:</strong> Sujeito + haven't/hasn't + been + Verbo Principal-ING + Complemento.</p>
+            <p><strong>Estrutura Interrogativa (Sim/Não):</strong> Have/Has + Sujeito + been + Verbo Principal-ING + Complemento?</p>
+            <p><strong>Estrutura Interrogativa (WH-questions):</strong> Question Word + have/has + Sujeito + been + Verbo Principal-ING + Complemento? (Especialmente com "How long...?")</p>
+            
+            <h4>Frases Negativas</h4>
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Frase em Inglês</th>
+                            <th>Detalhes (IPA / Tradução)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>I <span class="example-word">haven't been feeling</span> well lately. <button class="audio-btn-inline" onclick="playAudio('I haven\'t been feeling well lately.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ ˈhævnt bɪn ˈfiːlɪŋ wel ˈleɪtli/</span><br><span class="character-portuguese-phonetics">(ÁI RÉ-vãnt bên FÍI-lin UÉL LÊIT-li)</span><span class="details-translation">Eu não tenho me sentido bem ultimamente.</span></td>
+                        </tr>
+                        <tr>
+                            <td>She <span class="example-word">hasn't been working</span> here for very long. <button class="audio-btn-inline" onclick="playAudio('She hasn\'t been working here for very long.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiː ˈhæznt bɪn ˈwɜːrkɪŋ hɪr fər ˈveri lɔːŋ/</span><br><span class="character-portuguese-phonetics">(XÍI RÉ-zãnt bên UÃR-kin RÍIR fór VÉ-ri LÓN)</span><span class="details-translation">Ela não tem trabalhado aqui por muito tempo.</span></td>
+                        </tr>
+                        <tr>
+                            <td>We <span class="example-word">haven't been studying</span> much for this exam. <button class="audio-btn-inline" onclick="playAudio('We haven\'t been studying much for this exam.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/wiː ˈhævnt bɪn ˈstʌdiɪŋ mʌtʃ fər ðɪs ɪɡˈzæm/</span><br><span class="character-portuguese-phonetics">(UÍI RÉ-vãnt bên STÂ-di-in MÂTCH fór DHÊS eg-ZÉM)</span><span class="details-translation">Nós não temos estudado muito para esta prova.</span></td>
+                        </tr>
+                        <tr>
+                            <td>They <span class="example-word">haven't been living</span> in this city for many years. <button class="audio-btn-inline" onclick="playAudio('They haven\'t been living in this city for many years.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðeɪ ˈhævnt bɪn ˈlɪvɪŋ ɪn ðɪs ˈsɪti fər ˈmeni jɪrz/</span><br><span class="character-portuguese-phonetics">(DHÊI RÉ-vãnt bên LÊ-vin în DHÊS SÊ-ti fór MÉ-ni IÍRZ)</span><span class="details-translation">Eles não têm morado nesta cidade por muitos anos.</span></td>
+                        </tr>
+                        <tr>
+                            <td>He <span class="example-word">hasn't been practicing</span> the piano regularly. <button class="audio-btn-inline" onclick="playAudio('He hasn\'t been practicing the piano regularly.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hiː ˈhæznt bɪn ˈpræktɪsɪŋ ðə piˈænoʊ ˈreɡjələrli/</span><br><span class="character-portuguese-phonetics">(RÍI RÉ-zãnt bên PRÉK-tĩ-sin dhã pi-É-nôu RÉ-guiu-lãr-li)</span><span class="details-translation">Ele não tem praticado piano regularmente.</span></td>
+                        </tr>
+                        <tr>
+                            <td>It <span class="example-word">hasn't been raining</span> since this morning. <button class="audio-btn-inline" onclick="playAudio('It hasn\'t been raining since this morning.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ɪt ˈhæznt bɪn ˈreɪnɪŋ sɪns ðɪs ˈmɔːrnɪŋ/</span><br><span class="character-portuguese-phonetics">(ÊT RÉ-zãnt bên RÊI-nin SÊNS DHÊS MÓR-nin)</span><span class="details-translation">Não tem chovido desde esta manhã.</span></td>
+                        </tr>
+                        <!-- Frases restauradas -->
+                        <tr>
+                            <td>You <span class="example-word">haven't been paying</span> attention to the company's new policies. <button class="audio-btn-inline" onclick="playAudio('You haven\'t been paying attention to the company\'s new policies.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/juː ˈhævnt bɪn ˈpeɪɪŋ əˈtenʃn tə ðə ˈkʌmpəniz nuː ˈpɑːləsiz/</span><br><span class="character-portuguese-phonetics">(IÚU RÉ-vãnt bên PÊI-in ã-TÉN-shãn tã dhã CÂM-pã-niiz NÚU PÓ-lã-siiz)</span><span class="details-translation">Você não tem prestado atenção às novas políticas da empresa.</span></td>
+                        </tr>
+                        <tr>
+                            <td>She <span class="example-word">hasn't been taking</span> her medication as prescribed. <button class="audio-btn-inline" onclick="playAudio('She hasn\'t been taking her medication as prescribed.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiː ˈhæznt bɪn ˈteɪkɪŋ hər ˌmedɪˈkeɪʃn æz prɪˈskraɪbd/</span><br><span class="character-portuguese-phonetics">(XÍI RÉ-zãnt bên TÊI-kin rãr mé-dĩ-KÊI-shãn éz prĩ-SCRÁIBD)</span><span class="details-translation">Ela não tem tomado a medicação dela conforme prescrito.</span></td>
+                        </tr>
+                        <tr>
+                            <td>We <span class="example-word">haven't been going</span> to the gym much this month. <button class="audio-btn-inline" onclick="playAudio('We haven\'t been going to the gym much this month.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/wiː ˈhævnt bɪn ˈɡoʊɪŋ tə ðə dʒɪm mʌtʃ ðɪs mʌnθ/</span><br><span class="character-portuguese-phonetics">(UÍI RÉ-vãnt bên GÔU-in tã dhã DJÊM MÂTCH DHÊS MÂNTH)</span><span class="details-translation">Nós não temos ido muito à academia este mês.</span></td>
+                        </tr>
+                        <tr>
+                            <td>They <span class="example-word">haven't been communicating</span> effectively about the project. <button class="audio-btn-inline" onclick="playAudio('They haven\'t been communicating effectively about the project.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðeɪ ˈhævnt bɪn kəˈmjuːnɪkeɪtɪŋ ɪˈfektɪvli əˈbaʊt ðə ˈprɑːdʒekt/</span><br><span class="character-portuguese-phonetics">(DHÊI RÉ-vãnt bên cõ-MIÚU-nĩ-kei-tin i-FÉK-têv-li ã-BÁUT dhã PRÓ-djekt)</span><span class="details-translation">Eles não têm se comunicado eficazmente sobre o projeto.</span></td>
+                        </tr>
+                        <tr>
+                            <td>He <span class="example-word">hasn't been feeling</span> very motivated at his job. <button class="audio-btn-inline" onclick="playAudio('He hasn\'t been feeling very motivated at his job.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hiː ˈhæznt bɪn ˈfiːlɪŋ ˈveri ˈmoʊtɪveɪtɪd æt hɪz dʒɑːb/</span><br><span class="character-portuguese-phonetics">(RÍI RÉ-zãnt bên FÍI-lin VÉ-ri MÔU-tĩ-vei-têd ét rêz DJÓB)</span><span class="details-translation">Ele não tem se sentido muito motivado em seu trabalho.</span></td>
+                        </tr>
+                        <tr>
+                            <td>I <span class="example-word">haven't been sleeping</span> well since I started this new project. <button class="audio-btn-inline" onclick="playAudio('I haven\'t been sleeping well since I started this new project.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ ˈhævnt bɪn ˈsliːpɪŋ wel sɪns aɪ ˈstɑːrtɪd ðɪs nuː ˈprɑːdʒekt/</span><br><span class="character-portuguese-phonetics">(ÁI RÉ-vãnt bên SLÍI-pin UÉL SÊNS ái STÁR-têd DHÊS NÚU PRÓ-djekt)</span><span class="details-translation">Eu não tenho dormido bem desde que comecei este novo projeto.</span></td>
+                        </tr>
+                        <tr>
+                            <td>She <span class="example-word">hasn't been exercising</span> at all this year. <button class="audio-btn-inline" onclick="playAudio('She hasn\'t been exercising at all this year.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiː ˈhæznt bɪn ˈeksərsaɪzɪŋ æt ɔːl ðɪs jɪr/</span><br><span class="character-portuguese-phonetics">(XÍI RÉ-zãnt bên ÉK-sãr-sai-zin ét ÓL DHÊS IÍR)</span><span class="details-translation">Ela não tem se exercitado de forma alguma este ano.</span></td>
+                        </tr>
+                        <tr>
+                            <td>We <span class="example-word">haven't been spending</span> much time together as a family. <button class="audio-btn-inline" onclick="playAudio('We haven\'t been spending much time together as a family.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/wiː ˈhævnt bɪn ˈspendɪŋ mʌtʃ taɪm təˈɡeðər æz ə ˈfæməli/</span><br><span class="character-portuguese-phonetics">(UÍI RÉ-vãnt bên SPÉN-din MÂTCH TÁIM tã-GUÉ-dhãr éz ã FÉ-mã-li)</span><span class="details-translation">Nós não temos passado muito tempo juntos como família.</span></td>
+                        </tr>
+                        <tr>
+                            <td>They <span class="example-word">haven't been following</span> the instructions I gave them. <button class="audio-btn-inline" onclick="playAudio('They haven\'t been following the instructions I gave them.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðeɪ ˈhævnt bɪn ˈfɑːloʊɪŋ ði ɪnˈstrʌkʃnz aɪ ɡeɪv ðəm/</span><br><span class="character-portuguese-phonetics">(DHÊI RÉ-vãnt bên FÓ-lôu-in dhí în-STRÂK-shãnz ái GUÊIV dhãm)</span><span class="details-translation">Eles não têm seguido as instruções que eu lhes dei.</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Frases Interrogativas</h4>
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Frase em Inglês</th>
+                            <th>Detalhes (IPA / Tradução)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="example-word">Have</span> you <span class="example-word">been waiting</span> long? <button class="audio-btn-inline" onclick="playAudio('Have you been waiting long?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hæv juː bɪn ˈweɪtɪŋ lɔːŋ/</span><br><span class="character-portuguese-phonetics">(RÉV iúu bên UÊI-tin LÓN?)</span><span class="details-translation">Você tem esperado muito tempo?</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="example-word">Has</span> she <span class="example-word">been working</span> on this report all day? <button class="audio-btn-inline" onclick="playAudio('Has she been working on this report all day?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hæz ʃiː bɪn ˈwɜːrkɪŋ ɑːn ðɪs rɪˈpɔːrt ɔːl deɪ/</span><br><span class="character-portuguese-phonetics">(RÉZ xíi bên UÃR-kin ón DHÊS ri-PÓRT ÓL DÊI?)</span><span class="details-translation">Ela tem trabalhado neste relatório o dia todo?</span></td>
+                        </tr>
+                        <tr>
+                            <td>How long <span class="example-word">have</span> you <span class="example-word">been learning</span> English? <button class="audio-btn-inline" onclick="playAudio('How long have you been learning English?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/haʊ lɔːŋ hæv juː bɪn ˈlɜːrnɪŋ ˈɪŋɡlɪʃ/</span><br><span class="character-portuguese-phonetics">(RÁU LÓN rév iúu bên LÃR-nin ÊN-glêsh?)</span><span class="details-translation">Há quanto tempo você tem aprendido inglês?</span></td>
+                        </tr>
+                        <tr>
+                            <td>What <span class="example-word">have</span> they <span class="example-word">been doing</span> all morning? <button class="audio-btn-inline" onclick="playAudio('What have they been doing all morning?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/wʌt hæv ðeɪ bɪn ˈduːɪŋ ɔːl ˈmɔːrnɪŋ/</span><br><span class="character-portuguese-phonetics">(UÓT rév dhêi bên DÚU-in ÓL MÓR-nin?)</span><span class="details-translation">O que eles têm feito a manhã toda?</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="example-word">Has</span> he <span class="example-word">been living</span> here since he was a child? <button class="audio-btn-inline" onclick="playAudio('Has he been living here since he was a child?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hæz hiː bɪn ˈlɪvɪŋ hɪr sɪns hiː wəz ə tʃaɪld/</span><br><span class="character-portuguese-phonetics">(RÉZ ríi bên LÊ-vin RÍIR SÊNS ríi uãz ã TCHÁILD?)</span><span class="details-translation">Ele tem morado aqui desde que era criança?</span></td>
+                        </tr>
+                        <tr>
+                            <td>How long <span class="example-word">has</span> it <span class="example-word">been raining</span>? <button class="audio-btn-inline" onclick="playAudio('How long has it been raining?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/haʊ lɔːŋ hæz ɪt bɪn ˈreɪnɪŋ/</span><br><span class="character-portuguese-phonetics">(RÁU LÓN réz êt bên RÊI-nin?)</span><span class="details-translation">Há quanto tempo tem chovido?</span></td>
+                        </tr>
+                        <!-- Frases restauradas -->
+                        <tr>
+                            <td><span class="example-word">Have</span> we <span class="example-word">been discussing</span> this for too long? <button class="audio-btn-inline" onclick="playAudio('Have we been discussing this for too long?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hæv wiː bɪn dɪˈskʌsɪŋ ðɪs fər tuː lɔːŋ/</span><br><span class="character-portuguese-phonetics">(RÉV uíi bên dĩ-SCÂ-sin DHÊS fór TÚU LÓN?)</span><span class="details-translation">Nós temos discutido isso por tempo demais?</span></td>
+                        </tr>
+                        <tr>
+                            <td>Why <span class="example-word">have</span> you <span class="example-word">been avoiding</span> this task? <button class="audio-btn-inline" onclick="playAudio('Why have you been avoiding this task?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/waɪ hæv juː bɪn əˈvɔɪdɪŋ ðɪs tæsk/</span><br><span class="character-portuguese-phonetics">(UÁI rév iúu bên ã-VÓI-din DHÊS TÉSK?)</span><span class="details-translation">Por que você tem evitado esta tarefa?</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="example-word">Has</span> your company <span class="example-word">been growing</span> steadily? <button class="audio-btn-inline" onclick="playAudio('Has your company been growing steadily?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hæz jɔːr ˈkʌmpəni bɪn ˈɡroʊɪŋ ˈstedɪli/</span><br><span class="character-portuguese-phonetics">(RÉZ iór CÂM-pã-ni bên GRÔU-in STÉ-dĩ-li?)</span><span class="details-translation">Sua empresa tem crescido continuamente?</span></td>
+                        </tr>
+                        <tr>
+                            <td>How long <span class="example-word">have</span> they <span class="example-word">been working</span> on that new software? <button class="audio-btn-inline" onclick="playAudio('How long have they been working on that new software?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/haʊ lɔːŋ hæv ðeɪ bɪn ˈwɜːrkɪŋ ɑːn ðæt nuː ˈsɔːftwer/</span><br><span class="character-portuguese-phonetics">(RÁU LÓN rév dhêi bên UÃR-kin ón DHÉT NÚU SÓFT-uér?)</span><span class="details-translation">Há quanto tempo eles têm trabalhado naquele novo software?</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="example-word">Have</span> you <span class="example-word">been feeling</span> better since you started the new job? <button class="audio-btn-inline" onclick="playAudio('Have you been feeling better since you started the new job?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hæv juː bɪn ˈfiːlɪŋ ˈbetər sɪns juː ˈstɑːrtɪd ðə nuː dʒɑːb/</span><br><span class="character-portuguese-phonetics">(RÉV iúu bên FÍI-lin BÉ-tãr SÊNS iúu STÁR-têd dhã NÚU DJÓB?)</span><span class="details-translation">Você tem se sentido melhor desde que começou no novo emprego?</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="example-word">Has</span> he <span class="example-word">been taking</span> his professional development seriously? <button class="audio-btn-inline" onclick="playAudio('Has he been taking his professional development seriously?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hæz hiː bɪn ˈteɪkɪŋ hɪz prəˈfeʃənl dɪˈveləpmənt ˈsɪriəsli/</span><br><span class="character-portuguese-phonetics">(RÉZ ríi bên TÊI-kin rêz prõ-FÉ-shã-nõl dĩ-VÉ-lõp-mãnt SÍ-ri-ãs-li?)</span><span class="details-translation">Ele tem levado seu desenvolvimento profissional a sério?</span></td>
+                        </tr>
+                        <tr>
+                            <td>What <span class="example-word">have</span> you <span class="example-word">been learning</span> in your course? <button class="audio-btn-inline" onclick="playAudio('What have you been learning in your course?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/wʌt hæv juː bɪn ˈlɜːrnɪŋ ɪn jɔːr kɔːrs/</span><br><span class="character-portuguese-phonetics">(UÓT rév iúu bên LÃR-nin în iór CÓRS?)</span><span class="details-translation">O que você tem aprendido no seu curso?</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="example-word">Have</span> they <span class="example-word">been planning</span> to move to a new city? <button class="audio-btn-inline" onclick="playAudio('Have they been planning to move to a new city?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hæv ðeɪ bɪn ˈplænɪŋ tə muːv tu ə nuː ˈsɪti/</span><br><span class="character-portuguese-phonetics">(RÉV dhêi bên PLÉ-nin tã MÚUV tu ã NÚU SÊ-ti?)</span><span class="details-translation">Eles têm planejado se mudar para uma nova cidade?</span></td>
+                        </tr>
+                        <tr>
+                            <td>How long <span class="example-word">has</span> she <span class="example-word">been working</span> as a manager? <button class="audio-btn-inline" onclick="playAudio('How long has she been working as a manager?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/haʊ lɔːŋ hæz ʃiː bɪn ˈwɜːrkɪŋ æz ə ˈmænɪdʒər/</span><br><span class="character-portuguese-phonetics">(RÁU LÓN réz xíi bên UÃR-kin éz ã MÉ-nĩ-djãr?)</span><span class="details-translation">Há quanto tempo ela tem trabalhado como gerente?</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="pp-simple-vs-continuous">
+            <h3>21.5 Contraste: Presente Perfeito Simples vs. Presente Perfeito Contínuo <span class="emoji-small">🔄⏳</span></h3>
+            <p>Ambos conectam o passado ao presente, mas com focos diferentes:</p>
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Presente Perfeito Simples</th>
+                            <th>Presente Perfeito Contínuo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Foco Principal</strong></td>
+                            <td>Resultado da ação; ação concluída; número de vezes.</td>
+                            <td>Duração da ação; a ação em si (que pode ou não estar concluída).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ação Concluída vs. Em Progresso</strong></td>
+                            <td>A ação está geralmente concluída.<br><em>I <span class="example-word">have read</span> that book.</em> (Eu li o livro - ação terminada).</td>
+                            <td>A ação pode estar em progresso ou ter acabado de terminar com resultado visível.<br><em>I <span class="example-word">have been reading</span> that book.</em> (Eu tenho lido o livro - talvez ainda esteja lendo).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Verbos de Estado (Stative Verbs)</strong></td>
+                            <td>Usado com verbos de estado (know, like, understand, be).<br><em>I <span class="example-word">have known</span> him for years.</em></td>
+                            <td><strong>Geralmente NÃO usado</strong> com verbos de estado.<br><em><strike>I have been knowing him for years.</strike></em> (Incorreto)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exemplo de Duração</strong></td>
+                            <td><em>She <span class="example-word">has lived</span> here for 5 years.</em> (Foco no fato de morar aqui por esse período).</td>
+                            <td><em>She <span class="example-word">has been living</span> here for 5 years.</em> (Enfatiza a continuidade da ação de morar).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exemplo de Resultado vs. Atividade</strong></td>
+                            <td><em>I <span class="example-word">have painted</span> the kitchen.</em> (A cozinha está pintada - resultado).</td>
+                            <td><em>I <span class="example-word">have been painting</span> the kitchen.</em> (Eu estive pintando - a atividade é o foco).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="vocabulario">
+            <h3>Vocabulário da Aula: Duração e Atividades Contínuas 📚</h3>
+            <p>Palavras e expressões para falar sobre a duração de suas atividades.</p>
+            
+            <div class="vocab-grid">
+                <!-- Items -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Study</span><span class="vocab-ipa">/ˈstʌdi/</span><span class="vocab-pt">ESTUDAR</span></div><button class="audio-btn-round" onclick="playAudio('Study')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Work</span><span class="vocab-ipa">/wɜːrk/</span><span class="vocab-pt">TRABALHAR</span></div><button class="audio-btn-round" onclick="playAudio('Work')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Live</span><span class="vocab-ipa">/lɪv/</span><span class="vocab-pt">MORAR / VIVER</span></div><button class="audio-btn-round" onclick="playAudio('Live')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Learn</span><span class="vocab-ipa">/lɜːrn/</span><span class="vocab-pt">APRENDER</span></div><button class="audio-btn-round" onclick="playAudio('Learn')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Wait</span><span class="vocab-ipa">/weɪt/</span><span class="vocab-pt">ESPERAR</span></div><button class="audio-btn-round" onclick="playAudio('Wait')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Travel</span><span class="vocab-ipa">/ˈtrævl/</span><span class="vocab-pt">VIAJAR</span></div><button class="audio-btn-round" onclick="playAudio('Travel')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Feel</span><span class="vocab-ipa">/fiːl/</span><span class="vocab-pt">SENTIR-SE</span></div><button class="audio-btn-round" onclick="playAudio('Feel')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Save</span><span class="vocab-ipa">/seɪv/</span><span class="vocab-pt">ECONOMIZAR</span></div><button class="audio-btn-round" onclick="playAudio('Save')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Attend</span><span class="vocab-ipa">/əˈtend/</span><span class="vocab-pt">FREQUENTAR</span></div><button class="audio-btn-round" onclick="playAudio('Attend')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Plan</span><span class="vocab-ipa">/plæn/</span><span class="vocab-pt">PLANEJAR</span></div><button class="audio-btn-round" onclick="playAudio('Plan')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Try</span><span class="vocab-ipa">/traɪ/</span><span class="vocab-pt">TENTAR</span></div><button class="audio-btn-round" onclick="playAudio('Try')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Grow</span><span class="vocab-ipa">/ɡroʊ/</span><span class="vocab-pt">CRESCER</span></div><button class="audio-btn-round" onclick="playAudio('Grow')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Think</span><span class="vocab-ipa">/θɪŋk/</span><span class="vocab-pt">PENSAR</span></div><button class="audio-btn-round" onclick="playAudio('Think')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Practice</span><span class="vocab-ipa">/ˈpræktɪs/</span><span class="vocab-pt">PRATICAR</span></div><button class="audio-btn-round" onclick="playAudio('Practice')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Renovate</span><span class="vocab-ipa">/ˈrenəveɪt/</span><span class="vocab-pt">REFORMAR</span></div><button class="audio-btn-round" onclick="playAudio('Renovate')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Look for</span><span class="vocab-ipa">/lʊk fɔːr/</span><span class="vocab-pt">PROCURAR</span></div><button class="audio-btn-round" onclick="playAudio('Look for')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Fix</span><span class="vocab-ipa">/fɪks/</span><span class="vocab-pt">CONSERTAR</span></div><button class="audio-btn-round" onclick="playAudio('Fix')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Call</span><span class="vocab-ipa">/kɔːl/</span><span class="vocab-pt">CHAMAR / LIGAR</span></div><button class="audio-btn-round" onclick="playAudio('Call')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Discuss</span><span class="vocab-ipa">/dɪˈskʌs/</span><span class="vocab-pt">DISCUTIR</span></div><button class="audio-btn-round" onclick="playAudio('Discuss')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Avoid</span><span class="vocab-ipa">/əˈvɔɪd/</span><span class="vocab-pt">EVITAR</span></div><button class="audio-btn-round" onclick="playAudio('Avoid')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Sleep</span><span class="vocab-ipa">/sliːp/</span><span class="vocab-pt">DORMIR</span></div><button class="audio-btn-round" onclick="playAudio('Sleep')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Exercise</span><span class="vocab-ipa">/ˈeksərsaɪz/</span><span class="vocab-pt">EXERCITAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('Exercise')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Spend</span><span class="vocab-ipa">/spend/</span><span class="vocab-pt">GASTAR / PASSAR (TEMPO)</span></div><button class="audio-btn-round" onclick="playAudio('Spend')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Follow</span><span class="vocab-ipa">/ˈfɑːloʊ/</span><span class="vocab-pt">SEGUIR</span></div><button class="audio-btn-round" onclick="playAudio('Follow')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Company</span><span class="vocab-ipa">/ˈkʌmpəni/</span><span class="vocab-pt">EMPRESA</span></div><button class="audio-btn-round" onclick="playAudio('Company')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">City</span><span class="vocab-ipa">/ˈsɪti/</span><span class="vocab-pt">CIDADE</span></div><button class="audio-btn-round" onclick="playAudio('City')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Project</span><span class="vocab-ipa">/ˈprɑːdʒekt/</span><span class="vocab-pt">PROJETO</span></div><button class="audio-btn-round" onclick="playAudio('Project')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Career</span><span class="vocab-ipa">/kəˈrɪr/</span><span class="vocab-pt">CARREIRA</span></div><button class="audio-btn-round" onclick="playAudio('Career')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Apartment</span><span class="vocab-ipa">/əˈpɑːrtmənt/</span><span class="vocab-pt">APARTAMENTO</span></div><button class="audio-btn-round" onclick="playAudio('Apartment')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">House</span><span class="vocab-ipa">/haʊs/</span><span class="vocab-pt">CASA</span></div><button class="audio-btn-round" onclick="playAudio('House')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Month</span><span class="vocab-ipa">/mʌnθ/</span><span class="vocab-pt">MÊS</span></div><button class="audio-btn-round" onclick="playAudio('Month')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Year</span><span class="vocab-ipa">/jɪr/</span><span class="vocab-pt">ANO</span></div><button class="audio-btn-round" onclick="playAudio('Year')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Week</span><span class="vocab-ipa">/wiːk/</span><span class="vocab-pt">SEMANA</span></div><button class="audio-btn-round" onclick="playAudio('Week')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Day</span><span class="vocab-ipa">/deɪ/</span><span class="vocab-pt">DIA</span></div><button class="audio-btn-round" onclick="playAudio('Day')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Hour</span><span class="vocab-ipa">/ˈaʊər/</span><span class="vocab-pt">HORA</span></div><button class="audio-btn-round" onclick="playAudio('Hour')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Minute</span><span class="vocab-ipa">/ˈmɪnɪt/</span><span class="vocab-pt">MINUTO</span></div><button class="audio-btn-round" onclick="playAudio('Minute')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Morning</span><span class="vocab-ipa">/ˈmɔːrnɪŋ/</span><span class="vocab-pt">MANHÃ</span></div><button class="audio-btn-round" onclick="playAudio('Morning')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Afternoon</span><span class="vocab-ipa">/ˌæftərˈnuːn/</span><span class="vocab-pt">TARDE</span></div><button class="audio-btn-round" onclick="playAudio('Afternoon')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Evening / Night</span><span class="vocab-ipa">/ˈiːvnɪŋ/ /naɪt/</span><span class="vocab-pt">NOITE</span></div><button class="audio-btn-round" onclick="playAudio('Evening. Night')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Policy</span><span class="vocab-ipa">/ˈpɑːləsi/</span><span class="vocab-pt">POLÍTICA (DA EMPRESA)</span></div><button class="audio-btn-round" onclick="playAudio('Policy')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Medication</span><span class="vocab-ipa">/ˌmedɪˈkeɪʃn/</span><span class="vocab-pt">MEDICAÇÃO</span></div><button class="audio-btn-round" onclick="playAudio('Medication')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Gym</span><span class="vocab-ipa">/dʒɪm/</span><span class="vocab-pt">ACADEMIA</span></div><button class="audio-btn-round" onclick="playAudio('Gym')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Communicate</span><span class="vocab-ipa">/kəˈmjuːnɪkeɪt/</span><span class="vocab-pt">COMUNICAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('Communicate')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Effectively</span><span class="vocab-ipa">/ɪˈfektɪvli/</span><span class="vocab-pt">EFICAZMENTE</span></div><button class="audio-btn-round" onclick="playAudio('Effectively')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Motivated</span><span class="vocab-ipa">/ˈmoʊtɪveɪtɪd/</span><span class="vocab-pt">MOTIVADO</span></div><button class="audio-btn-round" onclick="playAudio('Motivated')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Regularly</span><span class="vocab-ipa">/ˈreɡjələrli/</span><span class="vocab-pt">REGULARMENTE</span></div><button class="audio-btn-round" onclick="playAudio('Regularly')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Steadily</span><span class="vocab-ipa">/ˈstedɪli/</span><span class="vocab-pt">CONTINUAMENTE</span></div><button class="audio-btn-round" onclick="playAudio('Steadily')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Rapidly</span><span class="vocab-ipa">/ˈræpɪdli/</span><span class="vocab-pt">RAPIDAMENTE</span></div><button class="audio-btn-round" onclick="playAudio('Rapidly')">🔊</button></div>
+            </div>
+        </section>
+
+        <section id="tarefa-extra" class="extra-task">
+            <h3>Tarefa Extra ✍️</h3>
+            <h4>Translate the Text</h4>
+            <p>Read the text below about a person reflecting on their current activities and hobbies. Pay attention to the use of the Present Perfect Continuous. Then, try to translate it into Portuguese.</p>
+            <p>
+                It's been a busy year for me. I feel like I <strong>have been juggling</strong> so many different things lately. For example, I <strong>have been trying</strong> to learn Japanese for the past eight months. It's challenging, but I <strong>have been practicing</strong> every day, so I'm making progress. My pronunciation <strong>has been getting</strong> better, which is very motivating.
+                <br><br>
+                On the professional side, my team and I <strong>have been working</strong> on a huge project since the beginning of the year. We <strong>have been putting in</strong> long hours, especially over the last few weeks. It's been tiring, and I <strong>haven't been sleeping</strong> as much as I should. My boss noticed and asked me, "How long <strong>have you been staying</strong> late at the office?"
+                <br><br>
+                To balance out the stress from work, I <strong>have been running</strong> in the park every morning. I started in the spring, so I <strong>have been doing</strong> it for about four months now. It really helps clear my head. My friend asked me why I look so energetic despite my workload, and I told her, "I <strong>have been running</strong>."
+                <br><br>
+                My sister and I <strong>have also been planning</strong> a trip together. We <strong>have been saving</strong> money since last Christmas. We <strong>haven't decided</strong> on the destination yet, but we <strong>have been looking</strong> at different options in Southeast Asia. It's exciting to think about.
+                <br><br>
+                It feels like my life <strong>has been changing</strong> a lot recently, but in a good way. I <strong>have been learning</strong> to manage my time better and focus on what's important.
+            </p>
+            
+            <hr style="border: 0; border-top: 1px solid #dcdde1; margin: 20px 0;">
+            
+            <h4>Quiz</h4>
+            <p>For how long has the person in the text been learning Japanese?</p>
+            <ol class="quiz-options">
+                <li>For a few weeks.</li>
+                <li>Since last Christmas.</li>
+                <li>For the past eight months.</li>
+                <li>Since the beginning of the year.</li>
+                <li>For four months.</li>
+            </ol>
+            
+            <details class="gabarito">
+                <summary>Ver Resposta do Quiz</summary>
+                <div class="gabarito-content">
+                    Resposta Correta: <strong>3. For the past eight months.</strong>
+                </div>
+            </details>
+        </section>
+
+        <section id="continuar-aprendendo">
+            <h3>Como Continuar Aprendendo? 🚀</h3>
+            <div class="nota-gramatical" style="border-left-color: #27ae60; background-color: #e6f7ef;">
+                <p>O Presente Perfeito é muito usado! Para praticar:</p>
+                <ul class="exercise-list" style="list-style-type: disc;">
+                    <li><strong>Pense em Suas Experiências:</strong> Quais países você já visitou (ou não)? Que comidas diferentes já experimentou? Forme frases com "I have..." ou "I have never...".</li>
+                    <li><strong>Use as Palavras-Chave:</strong> Crie frases com "for", "since", "already", "yet", "just", "ever" e "never" para se familiarizar com seus usos.</li>
+                    <li><strong>Contraste com o Passado Simples:</strong> Ao falar sobre o passado, pergunte-se: "O tempo específico é importante?". Se sim, use o Passado Simples. Se não, ou se há uma conexão com o presente, considere o Presente Perfeito.</li>
+                    <li><strong>Notícias Recentes:</strong> Tente resumir uma notícia recente que você leu ou ouviu usando o Presente Perfeito. Ex: "The government has announced new measures."</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="exercicios">
+            <h3>Exercícios Práticos 📝</h3>
+            <div class="secao-exercicios">
+                <h4>Parte 1: Complete as Frases</h4>
+                <p>Use o Presente Perfeito Contínuo (afirmativo, negativo ou interrogativo) do verbo entre parênteses.</p>
+                <ol class="exercise-list">
+                    <li>I <span class="fill-in-blank"></span> (study) for this test all week.</li>
+                    <li>She <span class="fill-in-blank"></span> (work) here since 2019.</li>
+                    <li>They <span class="fill-in-blank"></span> (not / live) in this city for very long.</li>
+                    <li>How long <span class="fill-in-blank"></span> (you / wait) for the bus?</li>
+                    <li>He <span class="fill-in-blank"></span> (play) video games all afternoon.</li>
+                    <li>We <span class="fill-in-blank"></span> (not / watch) TV lately.</li>
+                </ol>
+
+                <h4>Parte 2: Presente Perfeito Simples ou Contínuo?</h4>
+                <p>Escolha a forma correta do verbo.</p>
+                <ol class="exercise-list">
+                    <li>I <span class="fill-in-blank"></span> (read / have been reading) this book for three hours, and I'm still on chapter 2. (foco na duração)</li>
+                    <li>She <span class="fill-in-blank"></span> (visit / has visited) Paris three times. (foco no número de vezes/experiência)</li>
+                    <li>They are tired because they <span class="fill-in-blank"></span> (work / have been working) in the garden all day. (resultado visível da atividade)</li>
+                    <li>He <span class="example-word">has known</span> her since they were children. (verbo de estado)</li>
+                    <li>We <span class="fill-in-blank"></span> (paint / have painted) the kitchen. Look, it's blue now! (resultado da ação)</li>
+                </ol>
+            </div>
+            
+            <details class="gabarito">
+                <summary>Ver Gabarito dos Exercícios</summary>
+                <div class="gabarito-content">
+                    <p><strong>Parte 1:</strong> 1. have been studying, 2. has been working, 3. haven't been living, 4. have you been waiting, 5. has been playing, 6. haven't been watching.</p>
+                    <p><strong>Parte 2:</strong> 1. have been reading, 2. has visited, 3. have been working, 4. has known, 5. have painted.</p>
+                </div>
+            </details>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Excelente trabalho na Aula 21! Você aprendeu a usar o Presente Perfeito Contínuo para falar sobre a duração de ações que começaram no passado e continuam até o presente, ou que acabaram de terminar. Entender a diferença entre o Presente Perfeito Simples e o Contínuo é uma habilidade valiosa.</p>
+            <p>Continue praticando esses tempos verbais para descrever suas experiências e atividades com mais precisão e naturalidade.</p>
+            <p>Na Aula 22: "Obrigações, Proibições e Conselhos Fortes – "Must", "Have to", "Should"", vamos explorar mais verbos modais para expressar diferentes graus de necessidade e dar conselhos. Até lá!</p>
+        </section>
+
+        <!-- Botão Navegação Rodapé -->
+        <button class="nav-btn" onclick="alert('Voltar ao Menu Principal')">⬅ Voltar ao Menu</button>
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <script>
+        let voices = [];
+        
+        // Função para carregar vozes de forma robusta em mobile/desktop
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        // Tenta carregar imediatamente
+        loadVoices();
+
+        // Garante o carregamento assíncrono (crítico para Android/Chrome)
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Cancela qualquer áudio anterior para não sobrepor
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para estudo
+                utterance.pitch = 1;
+
+                // Lógica de seleção de voz para evitar sotaque "aportuguesado"
+                if (voices.length === 0) loadVoices();
+
+                // 1. Tenta vozes "Premium" ou "Google" (comuns no Android)
+                let targetVoice = voices.find(voice => 
+                    (voice.name.includes('Google') || voice.name.includes('Premium') || voice.name.includes('Samantha')) 
+                    && voice.lang.includes('en-US')
+                );
+
+                // 2. Se não achar, tenta qualquer voz en-US
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US');
+                }
+
+                // 3. Se ainda não achar, tenta qualquer voz inglesa (en-GB, etc)
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                    // Força o lang caso a voz não tenha definido (bug comum em alguns browsers)
+                    utterance.lang = targetVoice.lang; 
+                } else {
+                    utterance.lang = 'en-US'; // Fallback final
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, seu navegador não suporta reprodução de áudio.");
+            }
+        }
+    </script>
+</body>
+</html>
